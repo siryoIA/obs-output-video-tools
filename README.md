@@ -16,6 +16,18 @@ Intended to be used with the output fragmented videos from OBS
 - **Consistent Output Naming** - All files use customizable prefix for easy organization
 - **Execution Logging** - Every run writes a full timestamped log (screen + file) to `logs/`, including the exact line/command on failure
 
+## 🎧 Version 2: DJ sessions (`merge_mp4_files_v2.sh`)
+
+Same usage as v1, but instead of consecutive cut points it asks **how many DJ sessions** to extract and, for each one, the **DJ name, start and end**. Gaps between sessions are discarded. Output per session:
+
+- `{prefix}_{NN}_{dj}.mp4`
+- `{prefix}_{NN}_{dj}_normalized.mp4`
+- `{prefix}_{NN}_{dj}_audio.mp3`
+
+Characters that Windows forbids in file names are removed (accents and `ñ` are kept), and repeated names get a `_2`, `_3` suffix.
+
+**Pending:** split merging and cutting into two independent scripts.
+
 ## 📋 Requirements
 
 - **FFmpeg** - Must be installed and available in PATH
